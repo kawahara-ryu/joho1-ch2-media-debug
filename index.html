@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>メディア＆炎上デバッグ放送局｜情報I 第2章（p.34〜43）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./lego-suite.css">
+</head>
+<body>
+    <!-- 常駐スタジオヘッダー -->
+    <header class="studio-header">
+        <div class="header-left">
+            <span class="onair-pill"><span class="onair-dot"></span>ON AIR</span>
+            <h1 class="header-title">メディア＆炎上デバッグ放送局</h1>
+            <span class="ch-tag">第2章 p.34〜43</span>
+        </div>
+        <div class="header-right">
+            <span class="bgm-credit">BGM: 魔王魂</span>
+            <button type="button" id="btn-suite-mock" class="btn-ng-pill">📋 共通テスト演習</button>
+            <button type="button" id="btn-suite-hub" class="btn-ng-pill">🔥 特訓＆推し</button>
+            <button type="button" id="btn-open-ng" class="btn-ng-pill" title="全やらかし図鑑を見る">🕵️ 図鑑 <span id="hdr-ng-cnt">0/3</span></button>
+            <button type="button" id="btn-audio" class="btn-audio">🔇 消音中</button>
+            <button type="button" id="btn-home" class="btn-home" title="タイトルへ戻る">🏠 タイトル</button>
+        </div>
+    </header>
+
+    <!-- ライブ配信風・視聴率＆リアルタイム視聴者コメントバー -->
+    <div id="live-ticker-bar" class="live-ticker-bar">
+        <div class="live-metrics">
+            <span class="live-metric">👁️ 視聴率 <strong id="live-rating">48.0%</strong></span>
+            <span class="live-metric combo">🔥 <strong id="live-combo">0</strong> COMBO</span>
+        </div>
+        <div class="live-chat-wrap">
+            <span class="live-chat-badge">LIVE CHAT</span>
+            <span id="live-chat-msg" class="live-chat-msg">リスナーA：今日の放送局もバグだらけで草</span>
+        </div>
+        <div id="live-heart-layer" class="live-heart-layer" aria-hidden="true"></div>
+    </div>
+
+    <!-- ステージ進行バー（プレイ中のみ表示） -->
+    <nav id="stage-nav" class="stage-nav hidden" aria-label="ステージ切替">
+        <button type="button" class="stage-pill" data-stage="1">1. メディア仕分け</button>
+        <button type="button" class="stage-pill" data-stage="2">2. 同期マトリクス</button>
+        <button type="button" class="stage-pill" data-stage="3">3. To/CC/BCC添削</button>
+        <button type="button" class="stage-pill" data-stage="4">4. 2画面クロスチェック</button>
+        <button type="button" class="stage-pill" data-stage="5">5. 共テ実践8問</button>
+        <button type="button" class="stage-pill pill-blitz" data-stage="blitz">⚡ 30秒早押し</button>
+    </nav>
+
+    <main class="app-main">
+        <!-- ==================== タイトル画面 ==================== -->
+        <section id="screen-title" class="screen active">
+            <div class="title-card">
+                <div class="hero-wrap">
+                    <img src="./hero_broadcast.jpg" alt="メディア＆炎上デバッグ放送局 タイトルイラスト" class="hero-img">
+                    <span class="hero-badge">CH.2 INTERACTIVE STUDIO // p.34〜43</span>
+                </div>
+
+                <div class="banana-speech">
+                    <img src="./banana_avatar.jpg" alt="ボクバナナAD" class="avatar-sm">
+                    <div class="speech-body">
+                        <div class="speech-name">ボクバナナ（時給1,100円の脱力AD）</div>
+                        <p>「部長がまたCC欄に50人のメアド入れて炎上しかけてるバナ…4つの放送ラックをデバッグして定時で帰るバナ…」</p>
+                    </div>
+                </div>
+
+                <!-- 全冠コレクション＆自己ベストバー -->
+                <div class="trophy-bar">
+                    <div class="trophy-item"><span>⭐ 全冠進捗</span><strong id="stat-stars">0 / 5</strong></div>
+                    <div class="trophy-item"><span>⏱️ 8問最速満点</span><strong id="stat-best-time">--</strong></div>
+                    <div class="trophy-item"><span>⚡ 30秒早押し最高</span><strong id="stat-blitz-best">0 pts</strong></div>
+                    <div class="trophy-item"><span>🕵️ やらかし図鑑</span><strong id="stat-ng-count">0 / 3</strong></div>
+                </div>
+
+                <div class="roadmap-grid">
+                    <button type="button" class="rm-chip" data-jump="1"><strong>LAB 1 <span class="rm-star" id="rm-star-1"></span></strong><span>メディア3側面・記録</span></button>
+                    <button type="button" class="rm-chip" data-jump="2"><strong>LAB 2 <span class="rm-star" id="rm-star-2"></span></strong><span>同期・非同期マトリクス</span></button>
+                    <button type="button" class="rm-chip" data-jump="3"><strong>LAB 3 <span class="rm-star" id="rm-star-3"></span></strong><span>地雷メールTo/CC/BCC</span></button>
+                    <button type="button" class="rm-chip" data-jump="4"><strong>LAB 4 <span class="rm-star" id="rm-star-4"></span></strong><span>2画面クロスチェック</span></button>
+                    <button type="button" class="rm-chip rm-exam" data-jump="5"><strong>FINAL <span class="rm-star" id="rm-star-5"></span></strong><span>共通テスト実践 8問</span></button>
+                </div>
+
+                <div class="title-actions">
+                    <button type="button" id="btn-start-all" class="btn-primary-glow">▶ デバッグ放送をスタート！</button>
+                    <button type="button" id="btn-start-blitz" class="btn-blitz">⚡ 30秒・用語早押し連打</button>
+                    <button type="button" id="btn-jump-exam" class="btn-ghost">📝 共通テスト8問だけ挑戦</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STAGE 1: メディア3側面＆記録/通信仕分け ==================== -->
+        <section id="screen-stage1" class="screen">
+            <div class="stage-card">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker">LAB 1 // p.34〜38</span>
+                        <h2 id="s1-round-title" class="stage-heading">メディアの3側面を放送ラックへ仕分けよ！</h2>
+                    </div>
+                    <div class="osc-box">
+                        <canvas id="osc-canvas" width="220" height="56" aria-label="電波オシロスコープ"></canvas>
+                        <div id="osc-status" class="osc-status noisy">NOISE 100%</div>
+                    </div>
+                </div>
+
+                <div id="s1-mission" class="mission-bar">
+                    <span class="mission-step active" id="s1-step1">① 下のカードをタップ</span>
+                    <span class="mission-arrow">▶</span>
+                    <span class="mission-step" id="s1-step2">② 上の対応ラックをタップ</span>
+                </div>
+
+                <div id="s1-racks" class="racks-grid"></div>
+
+                <div class="tray-box">
+                    <div class="tray-label">📦 仕分け待ちのメディアカード（タップして選択）</div>
+                    <div id="s1-tray" class="card-tray"></div>
+                </div>
+
+                <div id="s1-feedback" class="banana-toast">
+                    <img src="./banana_avatar.jpg" alt="ボクバナナ" class="avatar-xs">
+                    <p id="s1-feedback-text">ノイズまみれの電波を直すバナ！下のカードを選んで、正しいラックへ装着するバナ。</p>
+                </div>
+
+                <div class="stage-footer">
+                    <button type="button" id="btn-s1-next" class="btn-primary-glow hidden">次へ進む ▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STAGE 2: コミュニケーション 2×2マトリクス＆人数分類 ==================== -->
+        <section id="screen-stage2" class="screen">
+            <div class="stage-card">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker">LAB 2 // p.40〜41</span>
+                        <h2 id="s2-title" class="stage-heading">位置関係 × 同期性 2×2マトリクス配車ボード</h2>
+                    </div>
+                    <div id="s2-progress" class="badge-counter">0 / 4 配置済み</div>
+                </div>
+
+                <div class="mission-bar">
+                    <span class="mission-step active" id="s2-step1">① 下の連絡手段カードを選択</span>
+                    <span class="mission-arrow">▶</span>
+                    <span class="mission-step" id="s2-step2">② 上の該当マスをタップ！</span>
+                </div>
+
+                <div id="s2-matrix-wrap">
+                    <div class="matrix-board">
+                        <div class="mx-corner">同期性 ＼ 位置</div>
+                        <div class="mx-col-hdr">直接（対面）</div>
+                        <div class="mx-col-hdr">間接（離れている）</div>
+
+                        <div class="mx-row-hdr">同期<br><small>すぐ反応</small></div>
+                        <button type="button" class="mx-cell" data-cell="direct_sync">
+                            <span class="mx-tag">A：直接 × 同期</span>
+                            <div class="mx-slot" id="slot-direct_sync">ここに配置</div>
+                        </button>
+                        <button type="button" class="mx-cell" data-cell="indirect_sync">
+                            <span class="mx-tag">B：間接 × 同期</span>
+                            <div class="mx-slot" id="slot-indirect_sync">ここに配置</div>
+                        </button>
+
+                        <div class="mx-row-hdr">非同期<br><small>時間差</small></div>
+                        <button type="button" class="mx-cell mx-cell-trap" data-cell="direct_async">
+                            <span class="mx-tag">C：直接 × 非同期</span>
+                            <div class="mx-slot" id="slot-direct_async">ここに配置（注意！）</div>
+                        </button>
+                        <button type="button" class="mx-cell" data-cell="indirect_async">
+                            <span class="mx-tag">D：間接 × 非同期</span>
+                            <div class="mx-slot" id="slot-indirect_async">ここに配置</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="s2-counts-wrap" class="hidden">
+                    <div id="s2-counts-grid" class="counts-grid"></div>
+                </div>
+
+                <div class="tray-box">
+                    <div class="tray-label">📋 配車待ちカード（タップして選択）</div>
+                    <div id="s2-tray" class="card-tray"></div>
+                </div>
+
+                <div class="banana-toast">
+                    <img src="./banana_avatar.jpg" alt="ボクバナナ" class="avatar-xs">
+                    <p id="s2-feedback-text">教科書p.41の鉄板問題バナ！1つだけ「存在しない矛盾マス」があるから封印スタンプを押すバナ！</p>
+                </div>
+
+                <div class="stage-footer">
+                    <button type="button" id="btn-s2-next" class="btn-primary-glow hidden">次へ進む ▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STAGE 3: 地雷メール To / CC / BCC 炎上阻止＆事故プレビュー ==================== -->
+        <section id="screen-stage3" class="screen">
+            <div class="stage-card">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker">LAB 3 // p.42</span>
+                        <h2 class="stage-heading">地雷メール『To / CC / BCC』炎上阻止ラボ</h2>
+                    </div>
+                    <div class="flame-meter-box">
+                        <div class="flame-label">🔥 炎上危険度：<strong id="s3-flame-pct">100%</strong></div>
+                        <div class="flame-track"><div id="s3-flame-fill" class="flame-fill" style="width:100%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="mission-bar">
+                    <span class="mission-step active" id="s3-step1">① 赤い「地雷3か所」をタップして修正</span>
+                    <span class="mission-arrow">▶</span>
+                    <span class="mission-step" id="s3-step2">② 炎上度0%で安全送信（※事故テストも可！）</span>
+                </div>
+
+                <div class="mail-window">
+                    <div class="mail-chrome">
+                        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                        <span class="mail-win-title">MAIL COMPOSER — 外部ゲスト50名 一斉案内（送信直前！）</span>
+                    </div>
+                    <div class="mail-row static-row">
+                        <span class="mail-key">From</span>
+                        <span class="mail-val">bunkasai_staff@sakura-hs.example.jp（チルペンギン部長）</span>
+                    </div>
+                    <button type="button" class="mail-row bug-row" id="mail-bug-recipient" data-bug="recipient">
+                        <span class="mail-key">宛先</span>
+                        <span class="mail-val" id="mail-val-recipient">CC: 外部ゲスト50名様 (guest01@ex.jp, guest02@ex.jp ほか48件)</span>
+                        <span class="bug-pill" id="mail-pill-recipient">⚠️ 要修正</span>
+                    </button>
+                    <button type="button" class="mail-row bug-row" id="mail-bug-subject" data-bug="subject">
+                        <span class="mail-key">件名</span>
+                        <span class="mail-val" id="mail-val-subject">件名：お知らせ</span>
+                        <span class="bug-pill" id="mail-pill-subject">⚠️ 要修正</span>
+                    </button>
+                    <div class="mail-body-box">
+                        <p>関係各位</p>
+                        <p>平素より大変お世話になっております。桜ヶ丘高校文化祭実行委員会です。</p>
+                        <button type="button" class="mail-inline-bug bug-row" id="mail-bug-body" data-bug="body">
+                            <span id="mail-val-body">会場：③号館 ㈱モモ肉堂 Ⅰ階ロビー（10:00〜）</span>
+                            <span class="bug-pill" id="mail-pill-body">⚠️ 要修正</span>
+                        </button>
+                        <p>お気をつけてお越しくださいませ。</p>
+                    </div>
+                </div>
+
+                <div id="s3-editor-panel" class="fix-panel hidden">
+                    <div id="s3-editor-prompt" class="fix-prompt"></div>
+                    <div id="s3-editor-options" class="fix-options"></div>
+                </div>
+
+                <div class="banana-toast">
+                    <img src="./banana_avatar.jpg" alt="ボクバナナ" class="avatar-xs">
+                    <p id="s3-feedback-text">赤い「⚠️ 要修正」3か所を直すバナ！気になる人は下の「💥 あえてこのまま送信テスト」で炎上シミュレーションも体験できるバナ…</p>
+                </div>
+
+                <div class="stage-footer">
+                    <button type="button" id="btn-s3-sim" class="btn-danger-sim">💥 あえてこのまま送信テスト（事故プレビュー）</button>
+                    <button type="button" id="btn-s3-send" class="btn-primary-glow" disabled>📨 安全に一斉送信する（あと3か所修正）</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STAGE 4: 2画面タブ切替クロスチェック査察 ==================== -->
+        <section id="screen-stage4" class="screen">
+            <div class="stage-card">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker">LAB 4 // p.39・p.43</span>
+                        <h2 class="stage-heading">SNS vs 公式1次情報 2画面クロスチェック査察</h2>
+                    </div>
+                    <div id="s4-progress" class="badge-counter">CASE 1 / 3</div>
+                </div>
+
+                <div class="mission-bar">
+                    <span class="mission-step active" id="s4-step0">① 公式1次情報タブとSNSを見比べ</span>
+                    <span class="mission-arrow">▶</span>
+                    <span class="mission-step" id="s4-step1">② SNS内の「危ない1行」をタップ</span>
+                    <span class="mission-arrow">▶</span>
+                    <span class="mission-step" id="s4-step2">③ 正しいデバッグ処置を選択！</span>
+                </div>
+
+                <!-- 2画面切替タブ -->
+                <div class="s4-tab-row">
+                    <button type="button" class="s4-tab active" data-s4tab="post" id="btn-s4tab-post">📱 SNS投稿を見る</button>
+                    <button type="button" class="s4-tab" data-s4tab="official" id="btn-s4tab-official">🏛️ 公式1次情報で照合 <span id="s4-cross-badge" class="cross-pill">未確認</span></button>
+                </div>
+
+                <!-- タブ1: SNS投稿 -->
+                <div id="s4-pane-post" class="sns-card">
+                    <div class="sns-head">
+                        <div class="sns-user">
+                            <span class="sns-avatar">📱</span>
+                            <div>
+                                <div id="s4-handle" class="sns-handle"></div>
+                                <div id="s4-account" class="sns-account"></div>
+                            </div>
+                        </div>
+                        <span id="s4-badge" class="sns-topic-badge"></span>
+                    </div>
+                    <div id="s4-segments" class="sns-segments"></div>
+                </div>
+
+                <!-- タブ2: 公式1次情報 -->
+                <div id="s4-pane-official" class="official-card hidden">
+                    <div class="official-hdr" id="s4-official-title"></div>
+                    <ul id="s4-official-list" class="official-list"></ul>
+                    <button type="button" id="btn-s4-back-post" class="btn-ghost btn-sm">◀ SNS投稿へ戻って危ない1行をタップする</button>
+                </div>
+
+                <div id="s4-action-panel" class="fix-panel hidden">
+                    <div id="s4-action-prompt" class="fix-prompt"></div>
+                    <div id="s4-action-options" class="fix-options"></div>
+                </div>
+
+                <div class="banana-toast">
+                    <img src="./banana_avatar.jpg" alt="ボクバナナ" class="avatar-xs">
+                    <p id="s4-feedback-text">まず「🏛️ 公式1次情報で照合」タブと見比べてから、SNS内の怪しい1行をタップするムス！</p>
+                </div>
+
+                <div class="stage-footer">
+                    <button type="button" id="btn-s4-next" class="btn-primary-glow hidden">次のケースへ ▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STAGE 5: 共通テスト実践 8問試験（赤ペン消去法付き） ==================== -->
+        <section id="screen-stage5" class="screen">
+            <div class="stage-card">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker" id="exam-mode-label">FINAL EXAM // 共通テスト実践（全8問）</span>
+                        <h2 class="stage-heading">メディア＆情報伝達 チーフ認定試験</h2>
+                    </div>
+                    <div class="exam-hud">
+                        <span id="exam-timer" class="badge-timer">⏱️ 00:00</span>
+                        <span id="exam-q-counter" class="badge-counter">第 1 問 / 8</span>
+                        <span id="exam-score-badge" class="badge-score">正解: 0</span>
+                    </div>
+                </div>
+
+                <div class="exam-q-box">
+                    <div class="exam-meta">
+                        <span id="exam-topic" class="exam-topic-pill"></span>
+                        <span id="exam-ref" class="exam-ref-pill"></span>
+                    </div>
+                    <p id="exam-question" class="exam-question-text"></p>
+                </div>
+
+                <div id="exam-choices" class="exam-choices"></div>
+
+                <div id="exam-exp-box" class="exam-exp hidden">
+                    <div id="exam-exp-head" class="exam-exp-head"></div>
+                    <p id="exam-exp-body" class="exam-exp-body"></p>
+                    <div class="elim-box">
+                        <div class="elim-title">✂️ 共通テスト消去法・赤ペンチェック（全4択の根拠）</div>
+                        <div id="exam-elim-list" class="elim-list"></div>
+                    </div>
+                    <button type="button" id="btn-exam-next" class="btn-primary-glow">次の問題へ ▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 新モード：30秒・共通テスト用語フラッシュ連打 ==================== -->
+        <section id="screen-blitz" class="screen">
+            <div class="stage-card">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker">SPEED DRILL // テスト前3分・高速想起モード</span>
+                        <h2 class="stage-heading">⚡ 30秒・共通テスト用語フラッシュ連打</h2>
+                    </div>
+                    <div class="exam-hud">
+                        <span id="blitz-score" class="badge-score">0 pts</span>
+                        <span id="blitz-combo" class="badge-counter">0 COMBO</span>
+                    </div>
+                </div>
+
+                <div class="blitz-timer-wrap">
+                    <div class="blitz-timer-row">
+                        <span>残り時間</span>
+                        <strong id="blitz-time-text">30.0s</strong>
+                    </div>
+                    <div class="flame-track"><div id="blitz-time-fill" class="blitz-time-fill" style="width:100%;"></div></div>
+                </div>
+
+                <div id="blitz-play-area" class="blitz-play-area">
+                    <div id="blitz-q" class="blitz-q">準備ができたらスタート！</div>
+                    <div id="blitz-opts" class="blitz-opts"></div>
+                    <div id="blitz-mini-fb" class="blitz-mini-fb"></div>
+                </div>
+
+                <div id="blitz-result-area" class="blitz-result-area hidden">
+                    <h3 id="blitz-res-title">⏱️ タイムアップ！</h3>
+                    <div id="blitz-res-stats" class="blitz-res-stats"></div>
+                    <div class="title-actions">
+                        <button type="button" id="btn-blitz-again" class="btn-blitz">⚡ もう1回 30秒チャレンジ！</button>
+                        <button type="button" id="btn-blitz-to-exam" class="btn-primary-glow">📝 共通テスト8問へ挑む</button>
+                        <button type="button" id="btn-blitz-home" class="btn-ghost">🏠 タイトルへ戻る</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== リザルト＆社員証＆完全復習画面 ==================== -->
+        <section id="screen-result" class="screen">
+            <div class="result-card">
+                <div class="hero-wrap">
+                    <img src="./clear_broadcast.jpg" alt="放送局デバッグ完了祝賀イラスト" class="hero-img">
+                    <span class="hero-badge" id="result-rank-badge">BROADCAST CHIEF</span>
+                </div>
+
+                <!-- 脱力放送局 社員証＆シュール二つ名カード（スクショ映え！） -->
+                <div id="id-card" class="id-card">
+                    <div class="id-card-top">
+                        <span class="id-org">📺 CH.2 DEBUG BROADCAST // 公式社員証</span>
+                        <span id="id-time-badge" class="id-time-badge">⏱️ 00:00</span>
+                    </div>
+                    <div class="id-card-body">
+                        <img src="./banana_avatar.jpg" alt="社員証アバター" class="id-avatar">
+                        <div class="id-info">
+                            <div class="id-title-label">付与されたシュール二つ名</div>
+                            <div id="id-epithet" class="id-epithet">【炎上耐性999%】伝説の定時退勤プロデューサー</div>
+                            <div id="id-score-line" class="id-score-line">共通テスト実践：8 / 8 問正解</div>
+                            <div class="id-bars">
+                                <div class="id-bar-row"><span>BCC防衛力</span><div class="id-bar-track"><div id="bar-bcc" class="id-bar-fill" style="width:100%"></div></div></div>
+                                <div class="id-bar-row"><span>クロスチェック力</span><div class="id-bar-track"><div id="bar-cross" class="id-bar-fill" style="width:100%"></div></div></div>
+                                <div class="id-bar-row"><span>定時退勤力</span><div class="id-bar-track"><div id="bar-teiji" class="id-bar-fill" style="width:100%"></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p id="result-comment" class="id-quote">「炎上ゼロで放送終了したバナ…金のマイクより今すぐ暖かいコタツで14時間爆睡したいバナ…」</p>
+                </div>
+
+                <!-- Google Classroom 提出用あいことば -->
+                <div class="passcode-card">
+                    <div class="passcode-label">🔑 Google Classroom 提出用あいことば</div>
+                    <div class="passcode-row">
+                        <code id="passcode-text" class="passcode-val">BCC忘れて皮まで大炎上バナナ</code>
+                        <button type="button" id="btn-copy-passcode" class="btn-copy">📋 コピー</button>
+                    </div>
+                    <div id="copy-toast" class="copy-toast"></div>
+                </div>
+
+                <!-- 間違い復習エリア -->
+                <div id="review-section" class="review-section hidden">
+                    <h3>📌 間違えた問題の復習カード</h3>
+                    <div id="review-list" class="review-list"></div>
+                </div>
+
+                <div class="result-actions">
+                    <button type="button" id="btn-retry-wrong" class="btn-warn hidden">🔥 間違えた問題だけ再特訓する</button>
+                    <button type="button" id="btn-result-blitz" class="btn-blitz">⚡ 30秒早押しで記憶を定着！</button>
+                    <button type="button" id="btn-retry-exam" class="btn-primary-glow">🔄 8問試験にもう一度挑戦</button>
+                    <button type="button" id="btn-back-title" class="btn-ghost">🏠 タイトルへ戻る</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 事故プレビュー＆謝罪会見モーダル -->
+    <div id="modal-disaster" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card disaster-card">
+            <div class="modal-hdr">
+                <span id="dis-badge" class="dis-badge">NG #01</span>
+                <button type="button" id="btn-close-disaster" class="btn-modal-close">✕ 閉じる</button>
+            </div>
+            <h3 id="dis-title" class="dis-title"></h3>
+            <img id="dis-img" src="./apology_penguin.jpg" alt="謝罪会見イラスト" class="dis-img hidden">
+            <div class="sim-box">
+                <div id="dis-preview-title" class="sim-title"></div>
+                <div id="dis-preview-body"></div>
+            </div>
+            <div id="dis-lesson" class="dis-lesson"></div>
+            <div class="dis-footer">
+                <span id="dis-ng-unlock" class="dis-unlock-pill">🕵️ やらかし図鑑に記録！</span>
+                <button type="button" id="btn-close-disaster-ok" class="btn-primary-glow">💦 戻ってちゃんと直す！</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全やらかし図鑑モーダル（3/3 NGコレクション） -->
+    <div id="modal-ng-gallery" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card gallery-card">
+            <div class="modal-hdr">
+                <span class="dis-badge">🕵️ 全やらかし図鑑（反面教師コレクション）</span>
+                <button type="button" id="btn-close-ng" class="btn-modal-close">✕ 閉じる</button>
+            </div>
+            <p class="gallery-sub">LAB 3 で未修正のまま「💥 あえてこのまま送信テスト」を押すと、やらかし事故を安全に体験＆図鑑コンプできるバナ！</p>
+            <div id="ng-gallery-banner" class="ng-master-banner hidden">🏆 裏称号解放：全NG制覇・反面教師マスター！</div>
+            <div id="ng-gallery-list" class="ng-gallery-list"></div>
+        </div>
+    </div>
+
+    <script src="./lego-audio.js"></script>
+    <script src="./lego-ui.js"></script>
+    <script src="./data.js"></script>
+    <script src="./main.js"></script>
+    <script src="./lego-suite.js"></script>
+    <script src="./suite_exam.js"></script>
+</body>
+</html>
