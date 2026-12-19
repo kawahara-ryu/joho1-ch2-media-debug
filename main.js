@@ -942,6 +942,77 @@
         renderExamQuestion();
     }
 
+    function buildExamVisual(q) {
+        const tp = (q && q.topic) || '';
+        if (tp.includes('3側面')) {
+            return `<svg viewBox="0 0 540 94" role="img" aria-label="メディアの3側面ボックス図">
+                <rect x="12" y="14" width="166" height="66" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/><text x="95" y="38" font-size="11.5" font-weight="900" fill="#7DD3FC" text-anchor="middle">情報メディア</text><text x="95" y="58" font-size="10" fill="#E2E8F0" text-anchor="middle">テレビ・新聞・Web等</text>
+                <rect x="187" y="14" width="166" height="66" rx="8" fill="#1E293B" stroke="#FACC15" stroke-width="1.8"/><text x="270" y="38" font-size="11.5" font-weight="900" fill="#FEF08A" text-anchor="middle">表現メディア</text><text x="270" y="58" font-size="10" fill="#E2E8F0" text-anchor="middle">情報の中身の形（？）</text>
+                <rect x="362" y="14" width="166" height="66" rx="8" fill="#1E293B" stroke="#22C55E" stroke-width="1.6"/><text x="445" y="38" font-size="11.5" font-weight="900" fill="#86EFAC" text-anchor="middle">伝達メディア</text><text x="445" y="58" font-size="10" fill="#E2E8F0" text-anchor="middle">記録・通信の手段</text>
+            </svg>`;
+        }
+        if (tp.includes('表現メディアの特性')) {
+            return `<table>
+                <thead><tr><th>種類</th><th>情報量</th><th>一覧性</th><th>主な特徴</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>文字</strong></td><td>小</td><td>高</td><td>正確な定義・記録に向く</td></tr>
+                    <tr><td><strong>静止画・図</strong></td><td>中</td><td>高</td><td>関係や傾向を直感把握</td></tr>
+                    <tr><td><strong>音声・動画</strong></td><td>大</td><td>低</td><td>時間に沿って臨場感伝達</td></tr>
+                </tbody>
+            </table>`;
+        }
+        if (tp.includes('マスメディア')) {
+            return `<svg viewBox="0 0 540 94" role="img" aria-label="マスメディア1対多とネット多対多比較図">
+                <rect x="14" y="12" width="246" height="70" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/>
+                <text x="137" y="34" font-size="11.5" font-weight="900" fill="#7DD3FC" text-anchor="middle">マスメディア（1 対 多）</text>
+                <text x="137" y="58" font-size="10" fill="#E2E8F0" text-anchor="middle">放送局 → 一方向で同時配信</text>
+                <rect x="280" y="12" width="246" height="70" rx="8" fill="#1E293B" stroke="#F472B6" stroke-width="1.6"/>
+                <text x="403" y="34" font-size="11.5" font-weight="900" fill="#F9A8D4" text-anchor="middle">インターネット（多 対 多）</text>
+                <text x="403" y="58" font-size="10" fill="#E2E8F0" text-anchor="middle">誰でも発信＆双方向コメント</text>
+            </svg>`;
+        }
+        if (tp.includes('記録メディア')) {
+            return `<svg viewBox="0 0 540 94" role="img" aria-label="記録メディアと通信メディアの分類図">
+                <rect x="14" y="12" width="246" height="70" rx="8" fill="#1E293B" stroke="#FACC15" stroke-width="1.6"/>
+                <text x="137" y="36" font-size="11.5" font-weight="900" fill="#FEF08A" text-anchor="middle">記録メディア（時間を超える）</text>
+                <text x="137" y="58" font-size="10" fill="#E2E8F0" text-anchor="middle">USB・SSD・紙・CD-R等</text>
+                <rect x="280" y="12" width="246" height="70" rx="8" fill="#1E293B" stroke="#22C55E" stroke-width="1.6"/>
+                <text x="403" y="36" font-size="11.5" font-weight="900" fill="#86EFAC" text-anchor="middle">通信メディア（距離を超える）</text>
+                <text x="403" y="58" font-size="10" fill="#E2E8F0" text-anchor="middle">電波・光ファイバ・電話等</text>
+            </svg>`;
+        }
+        if (tp.includes('リテラシー')) {
+            return `<svg viewBox="0 0 540 88" role="img" aria-label="メディアリテラシー3つの関門図">
+                <rect x="12" y="18" width="164" height="52" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/><text x="94" y="40" font-size="11" font-weight="900" fill="#7DD3FC" text-anchor="middle">① 発信元・意図</text><text x="94" y="57" font-size="9.5" fill="#CBD5E1" text-anchor="middle">誰が何のために発信？</text>
+                <rect x="188" y="18" width="164" height="52" rx="8" fill="#1E293B" stroke="#FACC15" stroke-width="1.6"/><text x="270" y="40" font-size="11" font-weight="900" fill="#FEF08A" text-anchor="middle">② 複数ソース比較</text><text x="270" y="57" font-size="9.5" fill="#CBD5E1" text-anchor="middle">別媒体で裏付け確認</text>
+                <rect x="364" y="18" width="164" height="52" rx="8" fill="#1E293B" stroke="#22C55E" stroke-width="1.6"/><text x="446" y="40" font-size="11" font-weight="900" fill="#86EFAC" text-anchor="middle">③ 一次情報の確認</text><text x="446" y="57" font-size="9.5" fill="#CBD5E1" text-anchor="middle">日付・原本をチェック</text>
+            </svg>`;
+        }
+        if (tp.includes('コミュニケーション')) {
+            return `<table>
+                <thead><tr><th>同期性 ＼ 人数</th><th>1 対 1</th><th>1 対 多 / 多 対 多</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>同期（同時）</strong></td><td>対面会話・電話</td><td>Web会議・生配信</td></tr>
+                    <tr><td><strong>非同期（時差）</strong></td><td>電子メール・手紙</td><td>SNS・電子掲示板</td></tr>
+                </tbody>
+            </table>`;
+        }
+        if (tp.includes('電子メール')) {
+            return `<svg viewBox="0 0 540 94" role="img" aria-label="メールのTo CC BCCの公開範囲図">
+                <rect x="12" y="14" width="166" height="66" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/><text x="95" y="37" font-size="12" font-weight="900" fill="#7DD3FC" text-anchor="middle">To（主宛先）</text><text x="95" y="58" font-size="10" fill="#E2E8F0" text-anchor="middle">全員からアドレス可視</text>
+                <rect x="187" y="14" width="166" height="66" rx="8" fill="#1E293B" stroke="#FACC15" stroke-width="1.6"/><text x="270" y="37" font-size="12" font-weight="900" fill="#FEF08A" text-anchor="middle">CC（写し共有）</text><text x="270" y="58" font-size="10" fill="#E2E8F0" text-anchor="middle">全員からアドレス可視</text>
+                <rect x="362" y="14" width="166" height="66" rx="8" fill="#1E293B" stroke="#F472B6" stroke-width="1.6"/><text x="445" y="37" font-size="12" font-weight="900" fill="#F9A8D4" text-anchor="middle">BCC（ブラインド）</text><text x="445" y="58" font-size="10" fill="#E2E8F0" text-anchor="middle">他宛先から見えない！</text>
+            </svg>`;
+        }
+        return `<svg viewBox="0 0 540 90" role="img" aria-label="ダウンロード再生とストリーミング再生タイムライン図">
+            <text x="16" y="26" font-size="10.5" font-weight="900" fill="#94A3B8">通常DL再生</text>
+            <rect x="104" y="14" width="230" height="18" rx="4" fill="#334155"/><text x="219" y="27" font-size="9.5" fill="#E2E8F0" text-anchor="middle">全部ダウンロード完了まで待機</text>
+            <rect x="338" y="14" width="180" height="18" rx="4" fill="#22C55E"/><text x="428" y="27" font-size="9.5" font-weight="900" fill="#03060C" text-anchor="middle">再生開始</text>
+            <text x="16" y="64" font-size="10.5" font-weight="900" fill="#7DD3FC">ストリーミング</text>
+            <rect x="104" y="52" width="414" height="18" rx="4" fill="#0284C7"/><text x="311" y="65" font-size="10" font-weight="900" fill="#FFF" text-anchor="middle">データを受信しながら同時に順次再生！</text>
+        </svg>`;
+    }
+
     function renderExamQuestion() {
         const q = examPool[examIdx];
         const qCounter = document.getElementById('exam-q-counter');
@@ -957,6 +1028,16 @@
         if (topicEl) topicEl.textContent = q.topic;
         if (refEl) refEl.textContent = q.ref;
         if (qText) qText.textContent = q.question;
+        if (qText && qText.parentNode) {
+            let visEl = document.getElementById('exam-q-visual');
+            if (!visEl) {
+                visEl = document.createElement('div');
+                visEl.id = 'exam-q-visual';
+                visEl.className = 'exam-q-visual';
+                qText.insertAdjacentElement('afterend', visEl);
+            }
+            visEl.innerHTML = buildExamVisual(q);
+        }
         if (expBox) expBox.classList.add('hidden');
 
         const indexedChoices = shuffled(q.choices.map((text, origIdx) => ({
